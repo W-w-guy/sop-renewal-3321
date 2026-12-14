@@ -1,0 +1,93 @@
+# Windows 侧完整运行记录
+#
+# 环境：Windows-10-10.0.22631-SP0 / Python 3.11.7
+# 生成时间：2026-12-14 16:52:53
+#
+# 跑法：在仓库根目录按下面顺序执行即可复现。
+# 说明：本文件与 verify_ubuntu.log 是最后加入 docs/ 的，所以日志里
+#       「受检文件 N」比最终包内实际可扫描文件数少 2，属预期。
+# 本文件不记录交付 zip 自身的字节数与 sha256（写在交付说明里，包内自指会自相矛盾）。
+#
+$ python tools/gen.py
+concerns=3(每类 [2, 2, 2]) measures=7 offboard=6
+
+--- gen: rc=0 用时=0.1s
+
+$ python tools/verify.py
+[PASS] [AC1] 三类顾虑恰为 价格 / 空间 / 服务（逐个对照工单） | 逐类=['价格', '空间', '服务'] 期望=['价格', '空间', '服务']
+[PASS] [AC1] 三类顾虑各 2 条回应口径（逐类数条数） | 逐类条数={'价格': 2, '空间': 2, '服务': 2} 期望每类=2
+[PASS] [AC1] 6 条回应口径逐条都有 顾虑原话 / 回应口径 / 可出示依据 / 禁区 | 逐条 id=['P1', 'P2', 'S1', 'S2', 'V1', 'V2'] 缺项=0 []
+[PASS] [AC1] 6 条回应口径的编号两两不重复 | 编号=['P1', 'P2', 'S1', 'S2', 'V1', 'V2'] 去重=6
+[PASS] [AC1] 6 条口径逐条在话术集 MD 与 HTML 两份产物里都渲染出来了 | 逐条在产物中找到=6/6 ['P1', 'P2', 'S1', 'S2', 'V1', 'V2']
+[PASS] [AC2] 挽留措施类型表 7 项且类型两两不重复 | 逐项=['升级权益', '调整空间', '灵活租期', '增补服务', '专属对接人', '联合活动', '延长试用期']
+[PASS] [AC2] 措施类型表 CSV 与真源逐项相同（逐项比对） | CSV=['升级权益', '调整空间', '灵活租期', '增补服务', '专属对接人', '联合活动', '延长试用期']
+[PASS] [AC2] 六份产物全文不含具体价格（8 类价格模式逐份扫描，0 命中） | 逐份命中={'scripts': 0, 'md': 0, 'html': 0, 'offmd': 0, 'measures_csv': 0, 'offboard_csv': 0} 合计=0
+[PASS] [AC2] 措施表列名不含任何价格/金额/费用列（反向对照：不是把价格换个列名藏起来） | 列名=['编号', '措施类型', '适用触发', '申请对象', '说明']
+[PASS] [AC3] 离场步骤不少于 5 项（实际 6 项，逐个列出） | 步数=6 下限=5 逐项=['确认不续约意向', '交还门禁', '资料导出', '结算与对账', '保持联系', '反馈与改进']
+[PASS] [AC3] 工单点名的 交还门禁 / 资料导出 / 保持联系 三项逐个都在离场步骤里 | 逐项命中={'交还门禁': True, '资料导出': True, '保持联系': True}
+[PASS] [AC3] 每一步都写全 责任人 / 时限 / 至少 1 条动作 / 留痕 | 逐项动作数=[3, 3, 3, 3, 3, 2] 缺项=0 []
+[PASS] [AC3] 离场步骤 CSV 的步骤编号逐行连续无缺 | CSV 步骤=[1, 2, 3, 4, 5, 6]
+[PASS] [AC3] 离场步骤 CSV 的「环节」列逐行等于真源的步骤名（逐行比对，不只看编号） | CSV=['确认不续约意向', '交还门禁', '资料导出', '结算与对账', '保持联系', '反馈与改进'] 真源=['确认不续约意向', '交还门禁', '资料导出', '结算与对账', '保持联系', '反馈与改进'] 差异行=[]
+[PASS] [AC3] 全部离场步骤逐个在 MD / HTML / 清单三份产物里都出现 | MD=6/6 HTML=6/6 清单=6/6
+[PASS] [范围] 工单点名的三份交付物 + 文档逐项存在且达到体积下限 | 逐项=scripts_3321.md=4663 sop_3321.md=2968 sop_3321.html=10040 offboarding_3321.md=1626 retention_measures.csv=843 offboarding_steps.csv=1163 README.md=2994 ACCEPTANCE.md=7889 DATA_PROVENANCE.md=1631 缺项=0 []
+[PASS] [范围] 价值回顾会有开场话术、结构话术（≥3 段）与收尾话术 | 结构段数=5 开场=True 收尾=True
+[PASS] [范围] 结构话术的段编号逐段连续无缺 | 段=[1, 2, 3, 4, 5]
+[PASS] [范围] 价值回顾会每一段结构话术逐个在话术集 MD 与 HTML 里都出现了 | 逐段=['开场与来意', '使用回顾', '成果与收益', '未满足点', '下一步与续约意向'] MD中=5/5 HTML中=5/5
+[PASS] [范围] 挽留话术有开场、≥2 句主体、收尾、≥2 条禁区 | 主体=3 禁区=3
+[PASS] [范围] 文本交付件全部为纯 LF（无 CR 字节） | 受检文件=29 含CR=0 []
+[PASS] [范围] 交付物中不出现客户名称（逐文件扫描，0 命中） | 命中=0 []
+[PASS] [范围] 单元测试全部通过且计数自洽 | PASSED=41 passed汇总=41 FAILED=0 退出码=0
+
+SUMMARY 23/23 PASS
+
+--- verify: rc=0 用时=1.4s
+
+$ python -m pytest -v --no-header -p no:cacheprovider -o addopts=
+============================= test session starts =============================
+collecting ... collected 41 items
+
+tests/test_sop.py::test_ac3_at_least_five_steps PASSED                   [  2%]
+tests/test_sop.py::test_ac2_no_price[\u4ef7\u683c\\s*[:\uff1a]\\s*\\d] PASSED [  4%]
+tests/test_sop.py::test_ac1_three_types PASSED                           [  7%]
+tests/test_sop.py::test_ac2_no_price[\xa5\\s*\\d] PASSED                 [  9%]
+tests/test_sop.py::test_ac1_item_complete[V1] PASSED                     [ 12%]
+tests/test_sop.py::test_ac1_item_complete[S1] PASSED                     [ 14%]
+tests/test_sop.py::test_ac2_no_price[\uffe5\\s*\\d] PASSED               [ 17%]
+tests/test_sop.py::test_ac1_item_complete[P1] PASSED                     [ 19%]
+tests/test_sop.py::test_ac3_steps_complete PASSED                        [ 21%]
+tests/test_sop.py::test_ac1_item_complete[V2] PASSED                     [ 24%]
+tests/test_sop.py::test_ac1_item_complete[P2] PASSED                     [ 26%]
+tests/test_sop.py::test_ac1_item_complete[S2] PASSED                     [ 29%]
+tests/test_sop.py::test_ac2_no_price[\\d+\\s*\u4e07\u5143] PASSED        [ 31%]
+tests/test_sop.py::test_value_review_structure PASSED                    [ 34%]
+tests/test_sop.py::test_ac3_step_numbers_sequential PASSED               [ 36%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[P2] PASSED               [ 39%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[S2] PASSED               [ 41%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[V2] PASSED               [ 43%]
+tests/test_sop.py::test_ac2_no_price[\\d+\\s*\u5143] PASSED              [ 46%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[S1] PASSED               [ 48%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[P1] PASSED               [ 51%]
+tests/test_sop.py::test_ac1_rendered_in_scripts[V1] PASSED               [ 53%]
+tests/test_sop.py::test_ac2_no_price[\\d+\\s*/\\s*\u5929] PASSED         [ 56%]
+tests/test_sop.py::test_ac1_six_ids_unique PASSED                        [ 58%]
+tests/test_sop.py::test_ac3_work_order_three_items[\u8d44\u6599\u5bfc\u51fa] PASSED [ 60%]
+tests/test_sop.py::test_ac3_work_order_three_items[\u4fdd\u6301\u8054\u7cfb] PASSED [ 63%]
+tests/test_sop.py::test_ac1_two_items_each[1-\u7a7a\u95f4] PASSED        [ 65%]
+tests/test_sop.py::test_ac2_no_price_column PASSED                       [ 68%]
+tests/test_sop.py::test_retention_script_complete PASSED                 [ 70%]
+tests/test_sop.py::test_ac1_two_items_each[0-\u4ef7\u683c] PASSED        [ 73%]
+tests/test_sop.py::test_ac2_measure_csv_matches PASSED                   [ 75%]
+tests/test_sop.py::test_value_review_in_scripts_md PASSED                [ 78%]
+tests/test_sop.py::test_ac3_rendered_everywhere[\u8d44\u6599\u5bfc\u51fa] PASSED [ 80%]
+tests/test_sop.py::test_ac3_rendered_everywhere[\u4fdd\u6301\u8054\u7cfb] PASSED [ 82%]
+tests/test_sop.py::test_ac2_no_price[\\d+\\s*/\\s*\u6708] PASSED         [ 85%]
+tests/test_sop.py::test_ac3_csv_matches_json PASSED                      [ 87%]
+tests/test_sop.py::test_ac2_seven_measure_types PASSED                   [ 90%]
+tests/test_sop.py::test_ac3_rendered_everywhere[\u4ea4\u8fd8\u95e8\u7981] PASSED [ 92%]
+tests/test_sop.py::test_ac2_no_price[\u5355\u4ef7\\s*[:\uff1a]\\s*\\d] PASSED [ 95%]
+tests/test_sop.py::test_ac1_two_items_each[2-\u670d\u52a1] PASSED        [ 97%]
+tests/test_sop.py::test_ac3_work_order_three_items[\u4ea4\u8fd8\u95e8\u7981] PASSED [100%]
+
+============================= 41 passed in 0.34s ==============================
+
+--- pytest: rc=0 用时=1.3s

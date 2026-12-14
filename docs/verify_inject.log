@@ -1,0 +1,24 @@
+# 注入测试运行记录（由 tools/inject.py 直接写出，纯 LF）
+# 每条 CAUGHT = 产物被改坏后验收正确地变红了，这是它应该有的样子；
+# 要看的是 MISSED（该红没红）与 INVALID（注入没生效）。
+#
+[CAUGHT] I01 删掉续约话术集
+[CAUGHT] I02 删掉挽留措施类型表 CSV
+[CAUGHT] I03 删掉离场步骤清单 MD
+[CAUGHT] I04 删掉离场步骤 CSV
+[CAUGHT] I05 删掉 SOP 正文 MD
+[CAUGHT] I06 删掉 SOP 正文 HTML
+[CAUGHT] I07 删掉内容真源 sop.json
+[CAUGHT] I08 删掉 README
+[CAUGHT] I09 话术集里塞入具体价格
+[CAUGHT] I10 离场步骤 CSV 里删掉「保持联系」那一行
+[CAUGHT] I11 字节级把话术集改成 CRLF（文本层注入验不动这条）
+[CAUGHT] I12 把话术集截成 300 字节（空壳交付）
+[CAUGHT] I13 HTML 里把「交还门禁」改名
+[CAUGHT] I14 措施表 CSV 里把一项类型改成重复
+[CAUGHT] I15 话术集里把「空间」那一类的 2 条砍成 1 条
+
+INJECT SUMMARY  抓到 15/15，未抓 0，失效 0
+CAUGHT 15 / MISSED 0 / INVALID 0 / TOTAL 15
+INJECT 抓到 15 / 漏检 0 / 失效 0 / 共 15
+交付树只读校验：通过（前后 sha256 相同 1b97862f513411b4）
